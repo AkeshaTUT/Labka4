@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Notes{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+  </head>
+  <body>
+    <div class="app-bg">
+      <header class="topbar">
+        <div class="container">
+          <a class="brand" href="/">Liquid Notes</a>
+          <nav>
+            {% if user.is_authenticated %}
+              <span class="muted">{{ user.username }}</span>
+              <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+              <a href="{% url 'login' %}">Login</a>
+              <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+          </nav>
+        </div>
+      </header>
+
+      <main class="container">
+        {% if messages %}
+          <ul class="messages">
+            {% for message in messages %}
+              <li class="msg {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer container">
+        <small>Lightweight notes app — liquid glass style</small>
+      </footer>
+    </div>
+  </body>
+  </html>

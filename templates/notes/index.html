@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Your notes{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Your notes</h1>
+  <a class="btn" href="{% url 'note_create' %}">+ New note</a>
+</div>
+
+<div class="notes-grid">
+  {% for note in notes %}
+  <article class="card glass note-card">
+    <h3>{{ note.title }}</h3>
+    <p class="muted">Updated: {{ note.updated_at|date:"Y-m-d H:i" }}</p>
+    <div class="excerpt">
+      {{ note.content|truncatechars:200 }}
+    </div>
+    <div class="actions">
+      <a href="{% url 'note_detail' note.pk %}">Open</a>
+      <a href="{% url 'note_edit' note.pk %}">Edit</a>
+      <form action="{% url 'note_delete' note.pk %}" method="post" style="display:inline">{% csrf_token %}<button class="link" type="submit">Delete</button></form>
+    </div>
+  </article>
+  {% empty %}
+  <p class="muted">No notes yet — create your first note.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

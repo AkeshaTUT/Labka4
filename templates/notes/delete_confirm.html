@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete note{% endblock %}
+
+{% block content %}
+<div class="card glass">
+  <h2>Delete note</h2>
+  <p>Are you sure you want to delete <strong>{{ note.title }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Yes, delete</button>
+    <a class="link" href="{% url 'index' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
